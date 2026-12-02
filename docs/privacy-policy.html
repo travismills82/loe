@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the Legends of Eldoria Android development build handles save data, Google Play Billing, and support messages.">
+  <meta name="theme-color" content="#101b20">
+  <title>Privacy Policy | Legends of Eldoria</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #101b20;
+      --line: #384c4b;
+      --text: #f4ead7;
+      --muted: #c4d0cd;
+      --gold: #f0c778;
+      font-family: system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 85% 0%, #273a35 0%, var(--ground) 34rem);
+    }
+    a { color: var(--gold); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    .skip {
+      position: absolute;
+      z-index: 1;
+      padding: .8rem 1rem;
+      color: var(--ground);
+      background: var(--gold);
+      transform: translateY(-130%);
+    }
+    .skip:focus { transform: translateY(0); }
+    .wrap { max-width: 49rem; margin: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+    .bar, .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      padding-block: 1.4rem;
+    }
+    .bar { border-bottom: 1px solid var(--line); }
+    .footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .brand { color: var(--text); font: 1.15rem Georgia, serif; }
+    main { padding-block: clamp(2.5rem, 7vw, 5rem); }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
+    h1 { margin: 0 0 .65rem; font-size: clamp(2.6rem, 6vw, 4.7rem); letter-spacing: -.04em; }
+    h2 { margin: 2rem 0 .55rem; font-size: 1.55rem; }
+    p, li { line-height: 1.72; }
+    p { margin: .65rem 0; color: var(--muted); }
+    .effective { color: var(--gold); font-size: .9rem; }
+    .app { overflow-wrap: anywhere; }
+    address { font-style: normal; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <div class="bar">
+      <a class="brand" href="index.html">Legends of Eldoria</a>
+      <nav aria-label="Primary"><a href="index.html">Game overview</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Privacy policy</h1>
+    <p class="effective">Effective <time datetime="2026-12-01">December 1, 2026</time></p>
+    <p>This policy covers the Legends of Eldoria Android development build (<code class="app">com.eldoria.legends.internal</code>) and these project pages. Travis Mills maintains the game.</p>
+
+    <section aria-labelledby="game-data">
+      <h2 id="game-data">Save data and settings</h2>
+      <p>The game saves your progress, story choices, items, and settings in its app storage on your device. Eldoria does not upload those saves to a game server. You can play the story offline without an Eldoria account. Clearing the app’s storage in Android settings or uninstalling the app removes the local saves and settings.</p>
+    </section>
+
+    <section aria-labelledby="commerce">
+      <h2 id="commerce">Google Play Billing</h2>
+      <p>The development build includes Google Play Billing and may query Google Play for product details and purchase status when Play is available. Live checkout and the Eldoria store account service are disabled in this build. Google handles processing for its own Play services under its privacy policy. Eldoria does not receive your payment card details or Google password. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+    </section>
+
+    <section aria-labelledby="diagnostics">
+      <h2 id="diagnostics">Advertising and diagnostics</h2>
+      <p>The game does not display ads or include an advertising SDK. It writes gameplay and performance diagnostics to local device logs for troubleshooting. Eldoria does not automatically upload those logs. These project pages do not set cookies or load analytics scripts. The hosting provider may keep ordinary server access logs.</p>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Privacy contact and deletion requests</h2>
+      <p>If you email about the game, the maintainer receives your email address and the details you provide. That information is used to respond and is kept as needed to resolve the inquiry or meet legal obligations. You can request deletion of support correspondence by email. Please leave passwords, payment details, and purchase tokens out of your message.</p>
+      <address><a href="mailto:travismills82@gmail.com?subject=Legends%20of%20Eldoria%20privacy">Email Travis Mills about privacy</a></address>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer">
+      <span>Legends of Eldoria</span>
+      <a href="index.html">Return to the game overview</a>
+    </div>
+  </footer>
+</body>
+</html>

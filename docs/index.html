@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Legends of Eldoria is an original fantasy action RPG in development for Android. Choose one of four beginnings and explore nine regions across 27 chapters.">
+  <meta name="theme-color" content="#101b20">
+  <title>Legends of Eldoria | Android Action RPG</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #101b20;
+      --panel: #17262a;
+      --line: #384c4b;
+      --text: #f4ead7;
+      --muted: #b9c8c5;
+      --gold: #f0c778;
+      font-family: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 76% 1%, #273a35 0%, var(--ground) 55%);
+    }
+
+    a { color: var(--gold); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    .skip {
+      position: absolute;
+      z-index: 1;
+      padding: .8rem 1rem;
+      color: var(--ground);
+      background: var(--gold);
+      transform: translateY(-130%);
+    }
+    .skip:focus { transform: translateY(0); }
+    .wrap { max-width: 78rem; margin: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+    .bar, .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .9rem 1.5rem;
+      padding-block: 1.4rem;
+    }
+    .bar { border-bottom: 1px solid var(--line); }
+    .footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .brand { color: var(--text); font-family: Georgia, serif; font-size: 1.15rem; }
+    .brand::before {
+      display: inline-block;
+      width: .52rem;
+      height: .52rem;
+      margin: 0 .72rem .08rem .15rem;
+      background: var(--gold);
+      transform: rotate(45deg);
+      content: "";
+    }
+    nav { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; }
+    nav a, .footer a { text-underline-offset: .2em; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: clamp(3rem, 8vw, 7rem) clamp(2.5rem, 6vw, 4.5rem);
+    }
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; }
+    h1 {
+      margin: 0;
+      font-size: clamp(3.1rem, 6.35vw, 6.1rem);
+      line-height: .99;
+      letter-spacing: -.05em;
+    }
+    h1 em { display: block; color: var(--gold); font-style: normal; }
+    .summary {
+      max-width: 34rem;
+      margin: 1.5rem 0 1.75rem;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.6vw, 1.21rem);
+      line-height: 1.7;
+    }
+    .button {
+      display: inline-block;
+      min-height: 2.75rem;
+      padding: .75rem 1rem;
+      border: 1px solid var(--gold);
+      border-radius: .2rem;
+      background: var(--gold);
+      color: #20180c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: #ffe3a8; }
+    .hero figure { margin: 0; min-width: 0; }
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      object-position: 52% 43%;
+      border: 1px solid #866948;
+      border-radius: .35rem;
+      box-shadow: 0 1rem 3rem #0005;
+    }
+    figcaption {
+      margin-top: .7rem;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .scope {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+      padding: 1.15rem 0;
+      border-block: 1px solid var(--line);
+      list-style: none;
+    }
+    .scope li { display: grid; gap: .35rem; padding-inline: clamp(.6rem, 3vw, 2rem); }
+    .scope li + li { border-left: 1px solid var(--line); }
+    .scope strong { color: var(--gold); font: 400 clamp(1.75rem, 3vw, 2.8rem) Georgia, serif; }
+    .scope span { color: var(--muted); font-size: .88rem; }
+    .origins { padding-block: clamp(2.5rem, 6vw, 5rem); }
+    h2 { margin: 0 0 1.2rem; font-size: clamp(1.9rem, 4vw, 3.1rem); }
+    .leads {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .85rem;
+    }
+    .leads article {
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      border-top-color: #8d734d;
+      border-radius: .25rem;
+      background: var(--panel);
+    }
+    h3 { margin: 0 0 .5rem; font-size: 1.45rem; }
+    .leads p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .play {
+      max-width: 45rem;
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    @media (max-width: 50rem) {
+      .hero { grid-template-columns: 1fr; }
+      .hero img { aspect-ratio: 16 / 9; }
+      .leads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 26rem) {
+      .leads { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <div class="bar">
+      <span class="brand">Legends of Eldoria</span>
+      <nav aria-label="Primary">
+        <a href="#origins">The four beginnings</a>
+        <a href="privacy-policy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">An Android action RPG</p>
+        <h1 id="title">Legends <em>of Eldoria</em></h1>
+        <p class="summary">The six Eternal Seals are failing. Choose whose story you’ll carry, then guide your party through forests, buried cities, and the northern kingdoms to learn what the seals were built to hold.</p>
+        <a class="button" href="#origins">Meet the four leads</a>
+      </div>
+      <figure>
+        <img src="references/interiors/willowmere-target.png" width="1672" height="941" alt="Pixel-art concept for a warm timber inn with wall lanterns and carved stone foundations">
+        <figcaption>Willowmere interior concept</figcaption>
+      </figure>
+    </section>
+    <ul class="scope" aria-label="Game scope">
+      <li><strong>27</strong><span>Story chapters</span></li>
+      <li><strong>9</strong><span>World regions</span></li>
+      <li><strong>6</strong><span>Playable heroes</span></li>
+    </ul>
+    <section id="origins" class="origins" aria-labelledby="starts">
+      <h2>Four ways to begin</h2>
+      <div class="leads">
+        <article><h3>Kael</h3><p>Defend Willowmere and uncover the story of an inherited blade.</p></article>
+        <article><h3>Lyra</h3><p>Follow a silent river to the source of the Verdant Forest’s corruption.</p></article>
+        <article><h3>Rowan</h3><p>Take the highland road with a caravan beneath falling ash.</p></article>
+        <article><h3>Seraphine</h3><p>Hear a voice beneath the ice and investigate its ties to the guardians.</p></article>
+      </div>
+      <p class="play">Play offline through the story. Switch party members in real-time, side-view combat and develop their Artes as they travel. Eldoria is ad-free and in development for Android.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer">
+      <span>Legends of Eldoria</span>
+      <a href="privacy-policy.html">Privacy policy</a>
+    </div>
+  </footer>
+</body>
+</html>
